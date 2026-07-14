@@ -50,5 +50,5 @@ jobs:
       # And the README is held to the numbers it prints.
       - name: Check our own README
         run: |
-          pip install readme-check
+          pip install git+https://github.com/Wasserpuncher/readme-check
           readme-check README.md --no-color
