@@ -137,7 +137,7 @@ The interesting bug is exactly when they disagree.
 
 <!-- readme-check: skip=would-install -->
 ```console
-$ pip install changelog-check
+$ pip install git+https://github.com/Wasserpuncher/changelog-check
 $ changelog-check                        # checks ./CHANGELOG.md
 $ changelog-check docs/CHANGES.md --strict
 $ changelog-check --date-tolerance 7
