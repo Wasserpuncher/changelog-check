@@ -1,0 +1,23 @@
+name: 'changelog-check'
+description: 'Check that a CHANGELOG tells the truth about the git history'
+branding:
+  icon: 'file-text'
+  color: 'green'
+inputs:
+  path:
+    description: 'Path to the CHANGELOG to check'
+    required: false
+    default: 'CHANGELOG.md'
+  args:
+    description: 'Extra arguments passed to changelog-check (e.g. --strict)'
+    required: false
+    default: ''
+runs:
+  using: 'composite'
+  steps:
+    - name: Install changelog-check
+      shell: bash
+      run: pip install "git+https://github.com/Wasserpuncher/changelog-check@v1"
+    - name: Run changelog-check
+      shell: bash
+      run: changelog-check "${{ inputs.path }}" ${{ inputs.args }}

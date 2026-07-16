@@ -1,0 +1,16 @@
+name: selfcheck
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  selfcheck:
+    runs-on: ubuntu-latest
+    steps:
+      # fetch-depth: 0 pulls the full history and all tags. Without it the
+      # checkout is shallow and changelog-check has nothing to check against.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check this CHANGELOG against the git history with our own action
+        uses: ./

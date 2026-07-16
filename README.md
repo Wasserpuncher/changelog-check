@@ -194,6 +194,22 @@ are now in the history. That is the only benchmark I trust here: it agrees with
 the throwaway tool that caught the real bug, on the real file, without being told
 anything about it.
 
+## Use it in CI
+
+There is a GitHub Action, so a build can check your CHANGELOG on every push. It
+pins the tool at the moving `@v1` tag and defaults `path` to `CHANGELOG.md`.
+Check out with `fetch-depth: 0` so the full history and tags are present.
+
+```yaml
+- uses: actions/checkout@v4
+  with:
+    fetch-depth: 0
+- uses: Wasserpuncher/changelog-check@v1
+  # with:
+  #   path: CHANGELOG.md
+  #   args: '--strict'
+```
+
 ## License
 
 MIT
